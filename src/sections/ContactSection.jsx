@@ -15,15 +15,20 @@ const ContactSection = () => {
     setSuccess(false);
     setError(null);
 
-    // Placeholder configuration for EmailJS. 
-    // Usually these are process.env.VITE_APP_EMAILJS_SERVICE_ID etc.
-    // Replace 'YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', 'YOUR_PUBLIC_KEY' 
-    // with actual EmailJS keys to make this functional.
+    // Error out gracefully if keys are strictly placeholders
+    if ('YOUR_SERVICE_ID' === 'YOUR_SERVICE_ID' && !process.env.VITE_EMAILJS_SERVICE_ID) {
+      setTimeout(() => {
+        setLoading(false);
+        setError("Setup Required: Please add your EmailJS keys in ContactSection.jsx to enable messages.");
+      }, 1000);
+      return;
+    }
+
     emailjs.sendForm(
-      'YOUR_SERVICE_ID', 
-      'YOUR_TEMPLATE_ID', 
+      process.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID', 
+      process.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID', 
       formRef.current, 
-      'YOUR_PUBLIC_KEY'
+      process.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY'
     ).then((result) => {
       setLoading(false);
       setSuccess(true);

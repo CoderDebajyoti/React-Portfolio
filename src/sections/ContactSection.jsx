@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 import { FiMail, FiMapPin, FiPhone, FiGithub, FiLinkedin, FiSend } from 'react-icons/fi';
 
 const ContactSection = () => {
@@ -9,35 +8,41 @@ const ContactSection = () => {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setSuccess(false);
     setError(null);
 
-    // Error out gracefully if keys are strictly placeholders
-    if ('YOUR_SERVICE_ID' === 'YOUR_SERVICE_ID' && !process.env.VITE_EMAILJS_SERVICE_ID) {
-      setTimeout(() => {
-        setLoading(false);
-        setError("Setup Required: Please add your EmailJS keys in ContactSection.jsx to enable messages.");
-      }, 1000);
-      return;
-    }
+    const formData = new FormData(formRef.current);
+    const data = Object.fromEntries(formData.entries());
 
-    emailjs.sendForm(
-      process.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID', 
-      process.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID', 
-      formRef.current, 
-      process.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY'
-    ).then((result) => {
-      setLoading(false);
-      setSuccess(true);
-      e.target.reset();
-    }, (err) => {
-      setLoading(false);
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/debajyoti.475@gmail.com", {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: data.user_name,
+          email: data.user_email,
+          message: data.message,
+          _subject: "New Contact Form Submission from Portfolio!"
+        })
+      });
+
+      if (response.ok) {
+        setSuccess(true);
+        formRef.current.reset();
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
+    } catch (err) {
       setError("Something went wrong. Please try again.");
-      console.log(err.text);
-    });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

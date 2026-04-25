@@ -14,8 +14,8 @@ const ProjectsSection = () => {
       tech: ["React", "Node.js", "Gemini API"],
       category: "AI",
       featured: true,
-      github: "https://github.com/CoderDebajyoti",
-      demo: "#"
+      github: "https://github.com/CoderDebajyoti/AI-Resume-Analyzer",
+      demo: "https://ai-resume-analyzer.vercel.app/"
     },
     {
       title: "Voice-Enabled Geospatial Map Web App",
@@ -23,24 +23,24 @@ const ProjectsSection = () => {
       tech: ["JavaScript", "OpenLayers", "Web APIs"],
       category: "Web",
       featured: true,
-      github: "https://github.com/CoderDebajyoti",
-      demo: "#"
+      github: "https://github.com/CoderDebajyoti/Voice-Enabled-Geospatial-Map-Web-App",
+      demo: "https://voice-enabled-geospatial-map.vercel.app/"
     },
     {
       title: "Real-Time Chat Application",
       description: "Instant messaging platform featuring live presence detection, secure authentication, and real-time sockets.",
       tech: ["React", "Firebase", "Socket.io"],
       category: "Web",
-      github: "https://github.com/CoderDebajyoti",
-      demo: "#"
+      github: "https://github.com/CoderDebajyoti/Real-Time-Chat-Application",
+      demo: "https://real-time-chat-application.vercel.app/"
     },
     {
       title: "Gemini-Powered Caption Generator",
       description: "AI-based caption generator utilizing Gemini APIs to produce rich, contextual images and text captions natively.",
       tech: ["Python", "Generative AI", "APIs"],
       category: "AI",
-      github: "https://github.com/CoderDebajyoti",
-      demo: null
+      github: "https://github.com/CoderDebajyoti/Gemini-Powered-Caption-Generator",
+      demo: "https://gemini-powered-caption-generator.streamlit.app/"
     },
     {
       title: "Smart Dustbin",
@@ -54,15 +54,15 @@ const ProjectsSection = () => {
       description: "Full-stack CRUD application tracking expenses efficiently, offering category-wise analytics in a clean, responsive UI.",
       tech: ["HTML", "CSS", "JS", "PHP"],
       category: "Web",
-      github: "https://github.com/CoderDebajyoti",
-      demo: null
+      github: "https://github.com/CoderDebajyoti/Expense-Tracker",
+      demo: "https://expense-tracker.vercel.app/"
     },
     {
       title: "AI Code Explainer",
       description: "Developer tool that parses complex code snippets and provides plain-English architectural summaries using AI.",
       tech: ["React", "OpenAI API", "TailwindCSS"],
       category: "AI",
-      github: "https://github.com/CoderDebajyoti",
+      github: "https://github.com/CoderDebajyoti/AI-Code-Explainer",
       demo: null
     },
     {

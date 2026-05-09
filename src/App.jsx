@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
-import CustomCursor from './components/CustomCursor';
+import ScrollProgress from './components/ScrollProgress';
 import Footer from './components/Footer';
 import HeroSection from './sections/HeroSection';
 import AboutSection from './sections/AboutSection';
@@ -24,7 +24,7 @@ function App() {
 
   return (
     <div className="App">
-      <CustomCursor />
+      <ScrollProgress />
       <Navbar toggleTheme={toggleTheme} isDark={isDark} />
       
       <main>

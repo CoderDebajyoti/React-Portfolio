@@ -5,7 +5,7 @@
 1. Scrolling animation
 Need to change the scrolling animation #3
 The current scoring animation is cool working properly in the PC or you can say in desktop mode but if when open this same website in the mobile phone or you can say in a handy thing there is a problem that the coding animation is not working It is track the mouse pointer and in the smart phone or you can say in the touch screen display there is no mouse pointers so it can take the exact position of the mouse pointer so need to change this animation to something that is related to scrolling something.
-
+## 2. add required features 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

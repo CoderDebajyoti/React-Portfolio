@@ -31,12 +31,12 @@ export const getStaticPaths = (async () => {
 // props
 const { work } = Astro.props;
 const { Content } = await render(work);
-const { title, client, category, services, year, description, featuredImage, imageTwo, imageThree, imageFour, liveSite } = work.data;
+const { title, projectType, category, services, year, description, featuredImage, imageTwo, imageThree, imageFour, liveSite } = work.data;
 const details = [
-    { heading: "Client", text: `${client}` },
+    { heading: "Project Type", text: `${projectType ?? "Personal Project"}` },
     { heading: "Category", text: `${category}` },
-    { heading: "Services", text: `${services}` },
-    { heading: "Year", text: `${year}` }
+    { heading: "Tech Stack", text: `${services}` },
+    { heading: "Year", text: `${year ?? "—"}` }
 ]
 ---
 
@@ -59,7 +59,7 @@ const details = [
                 ))
             }
         </div>
-        <Link variant={'button'} href={liveSite}>Live Site</Link>
+        {liveSite && <Link variant={'button'} href={liveSite}>Live Site</Link>}
         <div class="md:max-w-3xl text-base-900">
             <Text variant={'xl'}>{description}</Text>
         </div>

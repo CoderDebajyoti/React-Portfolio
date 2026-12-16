@@ -17,6 +17,10 @@ const { title, contact } = Astro.props;
     </div>
     <div class="h-px w-full border border-base-900"></div>
     <div>
-        <Text variant={'sm'}>{contact}</Text>
+        {title === "Email" ? (
+            <a href={`mailto:${contact}`} target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-base-900 underline underline-offset-3 hover:text-base-700">{contact}</a>
+        ) : (
+            <Text variant={'sm'}>{contact}</Text>
+        )}
     </div>
 </div>

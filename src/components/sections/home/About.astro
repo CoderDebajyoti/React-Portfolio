@@ -7,20 +7,20 @@ import Link from "../../elements/Link.astro";
 import ImageContainer from "../../elements/ImageContainer.astro";
 
 // assets
-import peter2 from "../../../assets/images/7.jpg";
+import galleryPhoto from "../../../assets/images/debajyoti-gallery.jpg";
 ---
 
 <Container variant={'xl'}>
-    <Heading tagName="h2" tagSize="h2" class="text-center">About</Heading>
+    <Heading tagName="h2" tagSize="h2" class="text-center">A Little About Me</Heading>
     <div class="flex lg:flex-row lg:gap-16 gap-10 flex-col">
         <div class="flex flex-col items-start gap-6 lg:pt-6 text-base-900 lg:flex-1">
-            <Text variant={'xl'}>I'm a creative problem-solver who thrives at the intersection of design, strategy, and human behavior.</Text>
-            <Text variant={'sm'}>With a passion for crafting intuitive and delightful experiences, I help brands and startups translate complex challenges into elegant solutions that create meaningful impact.</Text>
-            <Text variant={'sm'}>When I'm not designing, you'll find me exploring coffee shops, experimenting with film photography, or diving into design books. I believe the best design comes from understanding people.</Text>
+            <Text variant={'xl'}>I'm pursuing a degree in Computer Science and Engineering, with a growing focus on full-stack web development and practical AI.</Text>
+            <Text variant={'sm'}>I enjoy taking an idea from its first sketch to a working application—shaping the interface, connecting the pieces behind it, and improving the experience as I learn what works.</Text>
+            <Text variant={'sm'}>My projects give me room to explore different challenges, from building web tools to experimenting with machine learning and generative AI. Each one helps me strengthen my skills and understand how technology can be useful in everyday situations.</Text>
             <Link variant={'button'} href="/about">More about me</Link>
         </div>
         <div class="w-full lg:h-[500px] h-auto lg:flex-1">
-            <ImageContainer src={peter2} alt="Debajyoti Das" />
+            <ImageContainer src={galleryPhoto} alt="Debajyoti Das" />
         </div>
     </div>
 </Container>

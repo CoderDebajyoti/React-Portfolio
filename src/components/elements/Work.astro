@@ -27,6 +27,8 @@ const { slug, featuredImage, title, client, category, description, services, liv
         data-services={services}
         data-live-site={liveSite ?? ""}
         data-details-url={`/works/${slug}`}
+        data-artwork={featuredImage.src}
+        data-record={vinylDisk.src}
         aria-haspopup="dialog"
         aria-label={`Open ${title} project overview`}
     >

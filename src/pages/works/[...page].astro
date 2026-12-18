@@ -33,7 +33,10 @@ const { page } = Astro.props;
                     featuredImage={work.data.featuredImage}
                     title={work.data.title}
                     client={work.data.client}
-                    category={work.data.category}>
+                    category={work.data.category}
+                    description={work.data.description}
+                    services={work.data.services}
+                    liveSite={work.data.liveSite}>
                 </Work>
             ))
             }
@@ -43,5 +46,146 @@ const { page } = Astro.props;
             <Pagination next={page.url.next}></Pagination>
         </div>
     </Container>
+
+    <div id="work-dialog" class="fixed inset-0 z-[100] hidden items-center justify-center bg-base-100/95 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-300 md:p-8" role="dialog" aria-modal="true" aria-labelledby="work-dialog-title" aria-hidden="true">
+        <div id="work-dialog-panel" class="max-h-[92vh] w-full max-w-7xl translate-y-6 overflow-y-auto border-2 border-base-900 bg-base-100 text-base-900 shadow-2xl transition-transform duration-300 md:overflow-hidden">
+            <div class="flex items-center justify-between border-b border-base-700 px-5 py-4">
+                <p class="font-mono text-sm uppercase tracking-widest text-base-700">Project Preview</p>
+                <div class="flex items-center gap-3">
+                    <button id="work-fullscreen" type="button" class="border border-base-700 px-3 py-2 font-mono text-sm hover:bg-base-900 hover:text-base-100" aria-label="Expand preview to fullscreen">⛶ <span class="hidden sm:inline">Fullscreen</span></button>
+                    <button id="work-close" type="button" class="border border-base-700 px-3 py-2 font-mono text-sm hover:bg-base-900 hover:text-base-100" aria-label="Close project preview">Close ×</button>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.6fr)]">
+                <section class="flex flex-col gap-5 p-6 md:p-8">
+                    <p id="work-dialog-category" class="font-mono text-sm uppercase tracking-widest text-base-700"></p>
+                    <h2 id="work-dialog-title" class="font-grunge text-4xl uppercase leading-tight md:text-5xl"></h2>
+                    <p id="work-dialog-client" class="font-mono text-sm uppercase text-base-700"></p>
+                    <p id="work-dialog-description" class="font-mono text-base leading-7"></p>
+                    <div>
+                        <p class="mb-2 font-grunge text-xl uppercase">Built with</p>
+                        <p id="work-dialog-stack" class="font-mono text-sm leading-6 text-base-700"></p>
+                    </div>
+                    <div class="mt-auto flex flex-wrap gap-3 pt-4">
+                        <a id="work-details-link" class="border-2 border-base-900 px-5 py-3 font-grunge text-lg uppercase hover:bg-base-900 hover:text-base-100">Project Details</a>
+                        <a id="work-live-link" class="hidden border-2 border-base-900 px-5 py-3 font-grunge text-lg uppercase hover:bg-base-900 hover:text-base-100" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
+                    </div>
+                </section>
+                <section id="work-preview-shell" class="flex min-h-[320px] flex-col border-t border-base-700 bg-base-200 md:min-h-[560px] md:border-l md:border-t-0">
+                    <div class="flex h-12 shrink-0 items-center gap-2 border-b border-base-700 px-4">
+                        <span class="h-3 w-3 rounded-full bg-red-400"></span><span class="h-3 w-3 rounded-full bg-yellow-400"></span><span class="h-3 w-3 rounded-full bg-green-400"></span>
+                        <div id="work-preview-address" class="ml-3 min-w-0 flex-1 truncate border border-base-700 bg-base-100 px-3 py-1 font-mono text-xs text-base-700">Live preview unavailable</div>
+                    </div>
+                    <div id="work-preview-content" class="flex flex-1 items-center justify-center p-8 text-center">
+                        <div class="max-w-md">
+                            <p class="mb-3 font-grunge text-2xl uppercase">No live preview yet</p>
+                            <p class="font-mono text-sm leading-6 text-base-700">This project does not have a live website configured. You can still explore its details and source code.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dialog = document.querySelector<HTMLElement>("#work-dialog");
+        const panel = document.querySelector<HTMLElement>("#work-dialog-panel");
+        const previewShell = document.querySelector<HTMLElement>("#work-preview-shell");
+        const previewContent = document.querySelector<HTMLElement>("#work-preview-content");
+        const openButtons = document.querySelectorAll<HTMLButtonElement>(".work-open");
+        const closeButton = document.querySelector<HTMLButtonElement>("#work-close");
+        const fullscreenButton = document.querySelector<HTMLButtonElement>("#work-fullscreen");
+        let lastFocused: HTMLElement | null = null;
+
+        function closeDialog() {
+            if (!dialog || !panel) return;
+            dialog.classList.add("opacity-0");
+            panel.classList.add("translate-y-6");
+            window.setTimeout(() => {
+                dialog.classList.add("hidden");
+                dialog.classList.remove("flex");
+                dialog.setAttribute("aria-hidden", "true");
+                if (previewContent) previewContent.replaceChildren();
+                if (lastFocused?.isConnected) lastFocused.focus();
+            }, 300);
+        }
+
+        openButtons.forEach((button) => button.addEventListener("click", () => {
+            if (!dialog || !panel || !previewContent || !previewShell) return;
+            lastFocused = button;
+            const data = button.dataset;
+            const setText = (selector: string, value = "") => {
+                const element = dialog.querySelector<HTMLElement>(selector);
+                if (element) element.textContent = value;
+            };
+
+            setText("#work-dialog-title", data.title);
+            setText("#work-dialog-category", data.category);
+            setText("#work-dialog-client", data.client);
+            setText("#work-dialog-description", data.description);
+            setText("#work-dialog-stack", data.services);
+
+            const detailsLink = dialog.querySelector<HTMLAnchorElement>("#work-details-link");
+            const liveLink = dialog.querySelector<HTMLAnchorElement>("#work-live-link");
+            const address = dialog.querySelector<HTMLElement>("#work-preview-address");
+            if (detailsLink) detailsLink.href = data.detailsUrl ?? "#";
+            previewContent.replaceChildren();
+
+            if (data.liveSite) {
+                if (address) address.textContent = data.liveSite;
+                const iframe = document.createElement("iframe");
+                iframe.src = data.liveSite;
+                iframe.title = `${data.title} live website preview`;
+                iframe.loading = "lazy";
+                iframe.className = "h-full min-h-[500px] w-full border-0 bg-white";
+                previewContent.className = "flex flex-1 p-0";
+                previewContent.append(iframe);
+                if (liveLink) {
+                    liveLink.href = data.liveSite;
+                    liveLink.classList.remove("hidden");
+                }
+            } else {
+                if (address) address.textContent = "Live preview unavailable";
+                previewContent.className = "flex flex-1 items-center justify-center p-8 text-center";
+                const message = document.createElement("div");
+                message.className = "max-w-md";
+                const title = document.createElement("p");
+                title.className = "mb-3 font-grunge text-2xl uppercase";
+                title.textContent = "No live preview yet";
+                const description = document.createElement("p");
+                description.className = "font-mono text-sm leading-6 text-base-700";
+                description.textContent = "This project does not have a live website configured. You can still explore its details and source code.";
+                message.append(title, description);
+                previewContent.append(message);
+                if (liveLink) liveLink.classList.add("hidden");
+            }
+
+            dialog.classList.remove("hidden");
+            dialog.classList.add("flex");
+            dialog.setAttribute("aria-hidden", "false");
+            requestAnimationFrame(() => {
+                dialog.classList.remove("opacity-0");
+                panel.classList.remove("translate-y-6");
+                closeButton?.focus();
+            });
+        }));
+
+        closeButton?.addEventListener("click", closeDialog);
+        dialog?.addEventListener("click", (event) => {
+            if (event.target === dialog) closeDialog();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && dialog && !dialog.classList.contains("hidden")) closeDialog();
+        });
+        fullscreenButton?.addEventListener("click", async () => {
+            if (!previewShell) return;
+            try {
+                if (document.fullscreenElement) await document.exitFullscreen();
+                else await previewShell.requestFullscreen();
+            } catch {
+                // Fullscreen may be unavailable in some embedded browser contexts.
+            }
+        });
+    </script>
     
 </Layout>

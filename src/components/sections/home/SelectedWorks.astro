@@ -4,6 +4,7 @@ import Container from "../../elements/Container.astro";
 import Heading from "../../elements/Heading.astro";
 import Work from "../../elements/Work.astro";
 import Link from "../../elements/Link.astro";
+import WorkPreview from "../works/WorkPreview.astro";
 
 // content collections
 import { getCollection } from "astro:content";
@@ -22,10 +23,14 @@ const featuredWorks = works.filter(work => work.data.isFeatured === true);
                 featuredImage={work.data.featuredImage}
                 title={work.data.title}
                 client={work.data.client}
-                category={work.data.category}>
+                category={work.data.category}
+                description={work.data.description}
+                services={work.data.services}
+                liveSite={work.data.liveSite}>
             </Work>
         ))
         }
     </Container>
     <Link variant={'button'} href="/works">All Works</Link>
 </Container>
+<WorkPreview />

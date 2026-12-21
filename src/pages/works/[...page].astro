@@ -26,7 +26,7 @@ const { page } = Astro.props;
 >
     <Heading tagName="h1" tagSize="h1" class="text-center">Works</Heading>
     <Container variant={'lg'}>
-        <Container class="grid lg:grid-cols-2 grid-cols-1 gap-24">
+        <Container class="grid grid-cols-1 justify-items-center gap-16 md:gap-20 lg:grid-cols-2 lg:gap-24">
             {page.data.map((work) => (
                 <Work 
                     slug={work.data.slug}

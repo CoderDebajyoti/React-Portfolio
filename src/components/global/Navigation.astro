@@ -11,7 +11,7 @@ const navLinks = [
 ]
 ---
 
-<nav class="flex justify-end py-8 fixed top-0 right-6 left-0 z-50">
+<nav class="flex justify-end px-4 sm:px-6 py-4 sm:py-6 fixed top-0 right-0 left-0 z-50">
     <!-- Desktop Nav -->
     <ul class="hidden md:flex gap-8">
         {
@@ -24,7 +24,7 @@ const navLinks = [
     </ul>
     <!-- Mobile Nav -->
     <div class="md:hidden">
-        <button id="open-nav" aria-label="Open Navigation">
+        <button id="open-nav" aria-label="Open Navigation" aria-controls="mobile-nav" aria-expanded="false" class="rounded-full bg-base-100/70 p-1">
             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="#ffffff" d="m9.5 16.5l7-4.5l-7-4.5v9ZM12 22q-2.075 0-3.9-.788t-3.175-2.137q-1.35-1.35-2.137-3.175T2 12q0-2.075.788-3.9t2.137-3.175q1.35-1.35 3.175-2.137T12 2q2.075 0 3.9.788t3.175 2.137q1.35 1.35 2.138 3.175T22 12q0 2.075-.788 3.9t-2.137 3.175q-1.35 1.35-3.175 2.138T12 22Zm0-2q3.35 0 5.675-2.325T20 12q0-3.35-2.325-5.675T12 4Q8.65 4 6.325 6.325T4 12q0 3.35 2.325 5.675T12 20Zm0-8Z"/></svg>
         </button>
         <div class="hidden fixed inset-0 bg-base-100 z-50" id="mobile-nav">
@@ -51,9 +51,13 @@ const navLinks = [
 
     openBtn.addEventListener("click", () => {
         mobileNav.classList.remove('hidden');
+        openBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
     })
 
     closeBtn.addEventListener("click", () => {
         mobileNav.classList.add('hidden');
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.focus();
     })
 </script>

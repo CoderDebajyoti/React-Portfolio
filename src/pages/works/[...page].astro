@@ -48,8 +48,8 @@ const { page } = Astro.props;
     </Container>
 
     <div id="work-dialog" class="fixed inset-0 z-[100] hidden items-center justify-center bg-base-100/95 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-300 md:p-8" role="dialog" aria-modal="true" aria-labelledby="work-dialog-title" aria-hidden="true">
-        <div id="work-dialog-panel" class="max-h-[92vh] w-full max-w-7xl translate-y-6 overflow-hidden border-2 border-base-900 bg-base-100 text-base-900 shadow-2xl transition-transform duration-300">
-            <div class="flex items-center justify-between border-b border-base-700 px-5 py-4">
+        <div id="work-dialog-panel" class="my-auto max-h-[96dvh] w-full max-w-7xl translate-y-6 overflow-y-auto border-2 border-base-900 bg-base-100 text-base-900 shadow-2xl transition-transform duration-300 md:max-h-[92vh]">
+            <div class="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-base-700 bg-base-100 px-3 py-3 sm:px-5 sm:py-4">
                 <p class="font-mono text-sm uppercase tracking-widest text-base-700">Project Preview</p>
                 <div class="flex items-center gap-3">
                     <button id="work-fullscreen" type="button" class="border border-base-700 px-3 py-2 font-mono text-sm hover:bg-base-900 hover:text-base-100" aria-label="Expand preview to fullscreen">⛶ <span class="hidden sm:inline">Fullscreen</span></button>

@@ -12,7 +12,7 @@ import Text from "../../components/elements/Text.astro";
 import ImageContainer from "../../components/elements/ImageContainer.astro";
 import Link from "../../components/elements/Link.astro";
 import GitHubLink from "../../components/elements/GitHubLink.astro";
-import ReferenceImage from "../../components/elements/ReferenceImage.astro";
+import ProjectGallery from "../../components/elements/ProjectGallery.astro";
 
 // Routing
 import type { GetStaticPaths } from "astro";
@@ -46,9 +46,9 @@ const details = [
     title={`Work - ${title}`}
     description={description}
 >
-    <Container variant={'xl'} aria-label="Work Details" class="items-center">
+    <Container variant={'xl'} aria-label="Work Details" class={referenceImages?.length ? "items-center !gap-6 md:!gap-10" : "items-center"}>
         <Heading tagName="h1" tagSize="h1" class="text-center">{title}</Heading>
-        {referenceImages?.length ? <ReferenceImage image={referenceImages[0]} /> : <div class="w-full md:h-[600px] h-[300px]">
+        {referenceImages?.length ? <ProjectGallery images={referenceImages} /> : <div class="w-full md:h-[600px] h-[300px]">
             <ImageContainer src={featuredImage} alt={title} />
         </div>}
         <div class="flex flex-col gap-7 md:grid md:grid-cols-4">
@@ -79,7 +79,7 @@ const details = [
         <article class="markdown-content md:max-w-3xl flex flex-col gap-4">
             <Content />
         </article>
-        {referenceImages?.length ? referenceImages.slice(1).map((image) => <ReferenceImage image={image} />) : <div class="w-full md:h-[600px] h-[300px]">
+        {!referenceImages?.length && <div class="w-full md:h-[600px] h-[300px]">
             <ImageContainer src={imageFour} alt={title} />
         </div>}
         <Link variant={'button'} href="/works">All Works</Link>

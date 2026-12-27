@@ -1,18 +1,23 @@
-<div data-project-gallery class="hidden flex-1 flex-col gap-4 p-4 sm:p-6" aria-label="Project reference gallery">
-    <div class="flex min-h-48 flex-1 items-center justify-center bg-base-100 p-2">
-        <img data-gallery-image alt="" class="max-h-[380px] w-full object-contain" />
+---
+interface Props {
+    images?: { src: string; source: string; title: string; author: string; license: string }[];
+}
+const { images = [] } = Astro.props;
+---
+
+<div data-project-gallery data-gallery-images={JSON.stringify(images)} class:list={["w-full flex-1 flex-col gap-2 p-2 sm:gap-3 sm:p-4", images.length ? "flex" : "hidden"]} aria-label="Project reference gallery">
+    <div class="relative flex items-center justify-center bg-base-100 px-11 sm:px-14">
+        <img data-gallery-image src={images[0]?.src} alt={images[0]?.title ?? ""} class="h-[clamp(150px,42dvh,420px)] w-full object-contain" />
+        <button type="button" data-gallery-prev aria-label="Previous image" class="absolute left-1 size-9 border border-base-700 bg-base-100 text-xl hover:bg-base-900 hover:text-base-100 sm:left-2 sm:size-11">‹</button>
+        <button type="button" data-gallery-next aria-label="Next image" class="absolute right-1 size-9 border border-base-700 bg-base-100 text-xl hover:bg-base-900 hover:text-base-100 sm:right-2 sm:size-11">›</button>
     </div>
-    <div class="flex items-center justify-between gap-3">
-        <button type="button" data-gallery-prev aria-label="Previous image" class="size-11 border border-base-700 text-xl hover:bg-base-900 hover:text-base-100">‹</button>
-        <span data-gallery-count aria-live="polite" class="font-mono text-sm text-base-700"></span>
-        <button type="button" data-gallery-next aria-label="Next image" class="size-11 border border-base-700 text-xl hover:bg-base-900 hover:text-base-100">›</button>
-    </div>
-    <div class="font-mono text-xs leading-5 text-base-700">
-        <p data-gallery-title class="mb-1 text-base-900"></p>
-        <a data-gallery-source target="_blank" rel="noopener noreferrer" class="underline"></a>
-        <span> · </span>
-        <a data-gallery-license target="_blank" rel="noopener noreferrer" class="underline"></a>
-        <p>Reference material, shown scaled to fit.</p>
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <span data-gallery-count aria-live="polite" class="font-mono text-sm text-base-700">{images.length ? `Image 1 of ${images.length}` : ""}</span>
+        <div class="font-mono text-xs leading-5 text-base-700">
+            <span data-gallery-title class="text-base-900">{images[0]?.title}</span>
+            <span> · </span><a data-gallery-source href={images[0]?.source} target="_blank" rel="noopener noreferrer" class="underline">{images[0] ? images[0].author + " / Wikimedia Commons" : ""}</a>
+            <span> · </span><a data-gallery-license href={images[0]?.license} target="_blank" rel="noopener noreferrer" class="underline">{images[0]?.license.includes("by-sa") ? "CC BY-SA 4.0" : "CC BY 2.0"}</a>
+        </div>
     </div>
 </div>
 
@@ -25,7 +30,7 @@
         const title = gallery.querySelector<HTMLElement>("[data-gallery-title]")!;
         const source = gallery.querySelector<HTMLAnchorElement>("[data-gallery-source]")!;
         const license = gallery.querySelector<HTMLAnchorElement>("[data-gallery-license]")!;
-        let images: GalleryImage[] = [];
+        let images: GalleryImage[] = JSON.parse(gallery.dataset.galleryImages || "[]");
         let index = 0;
 
         function showImage() {
@@ -48,6 +53,7 @@
             gallery.classList.toggle("flex", !!images.length);
             showImage();
         });
+        showImage();
         gallery.querySelector("[data-gallery-prev]")?.addEventListener("click", () => {
             if (!images.length) return;
             index = (index + images.length - 1) % images.length;

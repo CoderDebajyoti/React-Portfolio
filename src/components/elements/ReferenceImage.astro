@@ -10,6 +10,6 @@ const { image } = Astro.props;
         <img src={image.src} alt={image.title} loading="lazy" class="mx-auto max-h-[600px] w-full object-contain" />
     </div>
     <figcaption class="mt-2 font-mono text-xs leading-5 text-base-700">
-        Reference image · <a href={image.source} class="underline" target="_blank" rel="noopener noreferrer">{image.title}</a> by {image.author} · <a href={image.license} class="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+        Reference image · <a href={image.source} class="underline" target="_blank" rel="noopener noreferrer">{image.title}</a> by {image.author} · <a href={image.license} class="underline" target="_blank" rel="noopener noreferrer">{image.license.includes("by-sa") ? "CC BY-SA 4.0" : "CC BY 2.0"}</a>
     </figcaption>
 </figure>

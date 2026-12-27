@@ -1,0 +1,62 @@
+<div data-project-gallery class="hidden flex-1 flex-col gap-4 p-4 sm:p-6" aria-label="Project reference gallery">
+    <div class="flex min-h-48 flex-1 items-center justify-center bg-base-100 p-2">
+        <img data-gallery-image alt="" class="max-h-[380px] w-full object-contain" />
+    </div>
+    <div class="flex items-center justify-between gap-3">
+        <button type="button" data-gallery-prev aria-label="Previous image" class="size-11 border border-base-700 text-xl hover:bg-base-900 hover:text-base-100">‹</button>
+        <span data-gallery-count aria-live="polite" class="font-mono text-sm text-base-700"></span>
+        <button type="button" data-gallery-next aria-label="Next image" class="size-11 border border-base-700 text-xl hover:bg-base-900 hover:text-base-100">›</button>
+    </div>
+    <div class="font-mono text-xs leading-5 text-base-700">
+        <p data-gallery-title class="mb-1 text-base-900"></p>
+        <a data-gallery-source target="_blank" rel="noopener noreferrer" class="underline"></a>
+        <span> · </span>
+        <a data-gallery-license target="_blank" rel="noopener noreferrer" class="underline"></a>
+        <p>Reference material, shown scaled to fit.</p>
+    </div>
+</div>
+
+<script>
+    type GalleryImage = { src: string; source: string; title: string; author: string; license: string };
+    const gallery = document.querySelector<HTMLElement>("[data-project-gallery]");
+    if (gallery) {
+        const image = gallery.querySelector<HTMLImageElement>("[data-gallery-image]")!;
+        const count = gallery.querySelector<HTMLElement>("[data-gallery-count]")!;
+        const title = gallery.querySelector<HTMLElement>("[data-gallery-title]")!;
+        const source = gallery.querySelector<HTMLAnchorElement>("[data-gallery-source]")!;
+        const license = gallery.querySelector<HTMLAnchorElement>("[data-gallery-license]")!;
+        let images: GalleryImage[] = [];
+        let index = 0;
+
+        function showImage() {
+            const item = images[index];
+            if (!item) return;
+            image.src = item.src;
+            image.alt = item.title;
+            title.textContent = item.title;
+            source.href = item.source;
+            source.textContent = item.author + " / Wikimedia Commons";
+            license.href = item.license;
+            license.textContent = item.license.includes("by-sa") ? "CC BY-SA 4.0" : "CC BY 2.0";
+            count.textContent = `Image ${index + 1} of ${images.length}`;
+        }
+
+        document.addEventListener("project-gallery-update", (event) => {
+            images = (event as CustomEvent<GalleryImage[]>).detail;
+            index = 0;
+            gallery.classList.toggle("hidden", !images.length);
+            gallery.classList.toggle("flex", !!images.length);
+            showImage();
+        });
+        gallery.querySelector("[data-gallery-prev]")?.addEventListener("click", () => {
+            if (!images.length) return;
+            index = (index + images.length - 1) % images.length;
+            showImage();
+        });
+        gallery.querySelector("[data-gallery-next]")?.addEventListener("click", () => {
+            if (!images.length) return;
+            index = (index + 1) % images.length;
+            showImage();
+        });
+    }
+</script>

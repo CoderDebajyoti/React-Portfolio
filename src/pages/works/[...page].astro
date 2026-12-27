@@ -8,6 +8,7 @@ import Container from "../../components/elements/Container.astro";
 import Work from "../../components/elements/Work.astro";
 import Pagination from "../../components/sections/works/Pagination.astro";
 import GitHubLink from "../../components/elements/GitHubLink.astro";
+import ProjectGallery from "../../components/elements/ProjectGallery.astro";
 
 // routing
 import type { GetStaticPaths } from "astro";
@@ -80,6 +81,7 @@ const { page } = Astro.props;
                         <span class="h-3 w-3 rounded-full bg-red-400"></span><span class="h-3 w-3 rounded-full bg-yellow-400"></span><span class="h-3 w-3 rounded-full bg-green-400"></span>
                         <div id="work-preview-address" class="ml-3 min-w-0 flex-1 truncate border border-base-700 bg-base-100 px-3 py-1 font-mono text-xs text-base-700">Live preview unavailable</div>
                     </div>
+                    <ProjectGallery />
                     <div id="work-preview-content" class="flex flex-1 items-center justify-center p-8 text-center">
                         <div class="max-w-md">
                             <p class="mb-3 font-grunge text-2xl uppercase">No live preview yet</p>
@@ -138,7 +140,15 @@ const { page } = Astro.props;
         const repoLink = repoContainer?.querySelector<HTMLAnchorElement>("a");
         repoContainer?.classList.toggle("hidden", !data.repoUrl);
         if (repoLink) repoLink.href = data.repoUrl || "#";
-            if (data.liveSite) {
+            const images = JSON.parse(data.referenceImages || "[]");
+            document.dispatchEvent(new CustomEvent("project-gallery-update", { detail: images }));
+            previewContent.classList.toggle("hidden", images.length > 0);
+            if (images.length) {
+                if (address) address.textContent = "Project reference gallery";
+                previewContent.replaceChildren();
+                cachedPreviewUrl = "";
+                if (liveLink) liveLink.classList.add("hidden");
+            } else if (data.liveSite) {
                 if (address) address.textContent = data.liveSite;
                 previewContent.className = "flex flex-1 p-0";
                 let iframe = previewContent.querySelector<HTMLIFrameElement>("iframe");

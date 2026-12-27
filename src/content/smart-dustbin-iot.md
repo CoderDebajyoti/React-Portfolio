@@ -1,6 +1,7 @@
 ---
 title: "Smart Dustbin IoT"
 slug: "smart-dustbin-iot"
+repoUrl: "https://github.com/CoderDebajyoti/iot"
 referenceImages:
   - src: "https://upload.wikimedia.org/wikipedia/commons/7/76/Smart_Dustbin.jpg"
     source: "https://commons.wikimedia.org/wiki/File:Smart_Dustbin.jpg"

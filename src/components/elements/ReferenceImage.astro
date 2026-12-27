@@ -1,0 +1,15 @@
+---
+interface Props {
+    image: { src: string; source: string; title: string; author: string; license: string };
+}
+const { image } = Astro.props;
+---
+
+<figure class="w-full text-base-900">
+    <div class="border-2 border-base-900 p-2 sm:p-4">
+        <img src={image.src} alt={image.title} loading="lazy" class="mx-auto max-h-[600px] w-full object-contain" />
+    </div>
+    <figcaption class="mt-2 font-mono text-xs leading-5 text-base-700">
+        Reference image · <a href={image.source} class="underline" target="_blank" rel="noopener noreferrer">{image.title}</a> by {image.author} · <a href={image.license} class="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+    </figcaption>
+</figure>

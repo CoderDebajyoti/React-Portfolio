@@ -12,6 +12,7 @@ import Text from "../../components/elements/Text.astro";
 import ImageContainer from "../../components/elements/ImageContainer.astro";
 import Link from "../../components/elements/Link.astro";
 import GitHubLink from "../../components/elements/GitHubLink.astro";
+import ReferenceImage from "../../components/elements/ReferenceImage.astro";
 
 // Routing
 import type { GetStaticPaths } from "astro";
@@ -32,7 +33,7 @@ export const getStaticPaths = (async () => {
 // props
 const { work } = Astro.props;
 const { Content } = await render(work);
-const { title, projectType, category, services, year, description, featuredImage, imageTwo, imageThree, imageFour, liveSite, repoUrl } = work.data;
+const { title, projectType, category, services, year, description, featuredImage, imageTwo, imageThree, imageFour, liveSite, repoUrl, referenceImages } = work.data;
 const details = [
     { heading: "Project Type", text: `${projectType ?? "Personal Project"}` },
     { heading: "Category", text: `${category}` },
@@ -47,9 +48,9 @@ const details = [
 >
     <Container variant={'xl'} aria-label="Work Details" class="items-center">
         <Heading tagName="h1" tagSize="h1" class="text-center">{title}</Heading>
-        <div class="w-full md:h-[600px] h-[300px]">
+        {referenceImages?.length ? <ReferenceImage image={referenceImages[0]} /> : <div class="w-full md:h-[600px] h-[300px]">
             <ImageContainer src={featuredImage} alt={title} />
-        </div>
+        </div>}
         <div class="flex flex-col gap-7 md:grid md:grid-cols-4">
             {
                 details.map((detail) => (
@@ -67,20 +68,20 @@ const details = [
         <div class="md:max-w-3xl text-base-900">
             <Text variant={'xl'}>{description}</Text>
         </div>
-        <div class="flex md:flex-row flex-col gap-7">
+        {!referenceImages?.length && <div class="flex md:flex-row flex-col gap-7">
             <div>
                 <ImageContainer src={imageTwo} alt={title} />
             </div>
             <div>
                 <ImageContainer src={imageThree} alt={title} />
             </div>
-        </div>
+        </div>}
         <article class="markdown-content md:max-w-3xl flex flex-col gap-4">
             <Content />
         </article>
-        <div class="w-full md:h-[600px] h-[300px]">
+        {referenceImages?.length ? referenceImages.slice(1).map((image) => <ReferenceImage image={image} />) : <div class="w-full md:h-[600px] h-[300px]">
             <ImageContainer src={imageFour} alt={title} />
-        </div>
+        </div>}
         <Link variant={'button'} href="/works">All Works</Link>
     </Container>
 </Layout>

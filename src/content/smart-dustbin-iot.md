@@ -1,6 +1,17 @@
 ---
 title: "Smart Dustbin IoT"
 slug: "smart-dustbin-iot"
+referenceImages:
+  - src: "https://upload.wikimedia.org/wikipedia/commons/7/76/Smart_Dustbin.jpg"
+    source: "https://commons.wikimedia.org/wiki/File:Smart_Dustbin.jpg"
+    title: "Smart Dustbin"
+    author: "Pooja Jadhav"
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  - src: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Circuit_Diagram_of_Smart_dustbin.jpg"
+    source: "https://commons.wikimedia.org/wiki/File:Circuit_Diagram_of_Smart_dustbin.jpg"
+    title: "Circuit Diagram of Smart dustbin"
+    author: "Pooja Jadhav"
+    license: "https://creativecommons.org/licenses/by-sa/4.0/"
 client: "ARDUINO · EMBEDDED SYSTEMS"
 projectType: "Personal Project"
 category: "IoT & Embedded Systems"

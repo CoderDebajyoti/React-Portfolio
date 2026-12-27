@@ -27,7 +27,8 @@ const featuredWorks = works.filter(work => work.data.isFeatured === true);
                 description={work.data.description}
                 services={work.data.services}
                 liveSite={work.data.liveSite}
-                repoUrl={work.data.repoUrl}>
+                repoUrl={work.data.repoUrl}
+                referenceImages={work.data.referenceImages}>
             </Work>
         ))
         }

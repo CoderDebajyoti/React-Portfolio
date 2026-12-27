@@ -7,6 +7,7 @@ import Heading from "../../components/elements/Heading.astro";
 import Container from "../../components/elements/Container.astro";
 import Work from "../../components/elements/Work.astro";
 import Pagination from "../../components/sections/works/Pagination.astro";
+import GitHubLink from "../../components/elements/GitHubLink.astro";
 
 // routing
 import type { GetStaticPaths } from "astro";
@@ -36,7 +37,8 @@ const { page } = Astro.props;
                     category={work.data.category}
                     description={work.data.description}
                     services={work.data.services}
-                    liveSite={work.data.liveSite}>
+                    liveSite={work.data.liveSite}
+                    repoUrl={work.data.repoUrl}>
                 </Work>
             ))
             }
@@ -67,6 +69,7 @@ const { page } = Astro.props;
                         <p id="work-dialog-stack" class="font-mono text-sm leading-6 text-base-700"></p>
                     </div>
                     <div class="mt-auto flex flex-wrap gap-3 pt-4">
+                        <div id="work-repo-link" class="hidden"><GitHubLink href="#" /></div>
                         <a id="work-details-link" class="border-2 border-base-900 px-5 py-3 font-grunge text-lg uppercase hover:bg-base-900 hover:text-base-100">Project Details</a>
                         <a id="work-live-link" class="hidden border-2 border-base-900 px-5 py-3 font-grunge text-lg uppercase hover:bg-base-900 hover:text-base-100" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
                     </div>
@@ -130,6 +133,10 @@ const { page } = Astro.props;
             const liveLink = dialog.querySelector<HTMLAnchorElement>("#work-live-link");
             const address = dialog.querySelector<HTMLElement>("#work-preview-address");
             if (detailsLink) detailsLink.href = data.detailsUrl ?? "#";
+        const repoContainer = dialog.querySelector<HTMLElement>("#work-repo-link");
+        const repoLink = repoContainer?.querySelector<HTMLAnchorElement>("a");
+        repoContainer?.classList.toggle("hidden", !data.repoUrl);
+        if (repoLink) repoLink.href = data.repoUrl || "#";
             if (data.liveSite) {
                 if (address) address.textContent = data.liveSite;
                 previewContent.className = "flex flex-1 p-0";

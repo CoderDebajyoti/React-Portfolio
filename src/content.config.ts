@@ -23,6 +23,7 @@ const works = defineCollection({
         imageThree: image(),
         imageFour: image(),
         liveSite: z.url().optional(),
+        repoUrl: z.url().optional(),
         description: z.string().max(350),
         isFeatured: z.boolean(),
         isDraft: z.boolean()

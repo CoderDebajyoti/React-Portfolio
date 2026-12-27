@@ -1,6 +1,7 @@
 ---
 title: "AI Resume Analyzer"
 slug: "ai-resume-analyzer"
+repoUrl: "https://github.com/CoderDebajyoti/AI-Resume-Analyzer"
 client: "PYTHON · STREAMLIT · NLP"
 projectType: "Personal Project"
 category: "AI & Machine Learning"

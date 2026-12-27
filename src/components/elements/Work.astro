@@ -13,7 +13,7 @@ import Text from "../elements/Text.astro";
 import Heading from "../elements/Heading.astro";
 
 // props
-const { slug, featuredImage, title, client, category, description, services, liveSite } = Astro.props;
+const { slug, featuredImage, title, client, category, description, services, liveSite, repoUrl } = Astro.props;
 ---
 
 <div class="group w-full max-w-[350px] lg:m-auto">
@@ -26,6 +26,7 @@ const { slug, featuredImage, title, client, category, description, services, liv
         data-description={description}
         data-services={services}
         data-live-site={liveSite ?? ""}
+        data-repo-url={repoUrl ?? ""}
         data-details-url={`/works/${slug}`}
         data-artwork={featuredImage.src}
         data-record={vinylDisk.src}

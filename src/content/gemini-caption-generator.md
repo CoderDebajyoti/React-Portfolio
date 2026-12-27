@@ -1,6 +1,7 @@
 ---
 title: "Gemini Caption Generator"
 slug: "gemini-caption-generator"
+repoUrl: "https://github.com/CoderDebajyoti/Gemini-Powered-Caption-Generator"
 client: "PYTHON · GEMINI API"
 projectType: "Personal Project"
 category: "Generative AI"

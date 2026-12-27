@@ -16,7 +16,11 @@ const works = await getCollection("works");
                 featuredImage={work.data.featuredImage}
                 title={work.data.title}
                 client={work.data.client}
-                category={work.data.category}>
+                category={work.data.category}
+                liveSite={work.data.liveSite}
+                repoUrl={work.data.repoUrl}
+                description={work.data.description}
+                services={work.data.services}>
             </Work>
         ))
         }

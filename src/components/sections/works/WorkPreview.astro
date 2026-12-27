@@ -1,3 +1,7 @@
+---
+import GitHubLink from "../../elements/GitHubLink.astro";
+---
+
 <div id="work-dialog" class="fixed inset-0 z-[100] hidden items-center justify-center overflow-y-auto bg-base-100/95 p-2 opacity-0 backdrop-blur-sm transition-opacity duration-300 sm:p-4 md:p-8" role="dialog" aria-modal="true" aria-labelledby="work-dialog-title" aria-hidden="true">
     <div id="work-dialog-panel" class="my-auto max-h-[96dvh] w-full max-w-7xl translate-y-6 overflow-y-auto border-2 border-base-900 bg-base-100 text-base-900 shadow-2xl transition-transform duration-300 md:max-h-[92vh]">
         <div class="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-base-700 bg-base-100 px-3 py-3 sm:px-5 sm:py-4">
@@ -18,6 +22,7 @@
                     <p id="work-dialog-stack" class="font-mono text-sm leading-6 text-base-700"></p>
                 </div>
                 <div class="mt-auto flex flex-wrap gap-3 pt-4">
+                    <div id="work-repo-link" class="hidden"><GitHubLink href="#" /></div>
                     <a id="work-details-link" href="#" class="border-2 border-base-900 px-5 py-3 font-grunge text-lg uppercase hover:bg-base-900 hover:text-base-100">Project Details</a>
                     <a id="work-live-link" href="#" class="hidden border-2 border-base-900 px-5 py-3 font-grunge text-lg uppercase hover:bg-base-900 hover:text-base-100" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
                 </div>
@@ -77,6 +82,10 @@
         const liveLink = dialog.querySelector<HTMLAnchorElement>("#work-live-link");
         const address = dialog.querySelector<HTMLElement>("#work-preview-address");
         if (detailsLink) detailsLink.href = data.detailsUrl ?? "#";
+        const repoContainer = dialog.querySelector<HTMLElement>("#work-repo-link");
+        const repoLink = repoContainer?.querySelector<HTMLAnchorElement>("a");
+        repoContainer?.classList.toggle("hidden", !data.repoUrl);
+        if (repoLink) repoLink.href = data.repoUrl || "#";
         if (data.liveSite) {
             if (address) address.textContent = data.liveSite;
             previewContent.className = "flex flex-1 p-0";

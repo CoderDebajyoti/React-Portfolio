@@ -1,6 +1,7 @@
 ---
 // Layout
 import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
 
 // Styling
 import "../../styles/markdown.css";
@@ -33,7 +34,7 @@ export const getStaticPaths = (async () => {
 // props
 const { work } = Astro.props;
 const { Content } = await render(work);
-const { title, projectType, category, services, year, description, featuredImage, featuredImageFit, imageTwo, imageThree, imageFour, liveSite, repoUrl, referenceImages } = work.data;
+const { title, projectType, category, services, year, description, featuredImage, featuredImageFit, detailImage, imageTwo, imageThree, imageFour, liveSite, repoUrl, referenceImages } = work.data;
 const details = [
     { heading: "Project Type", text: `${projectType ?? "Personal Project"}` },
     { heading: "Category", text: `${category}` },
@@ -48,7 +49,9 @@ const details = [
 >
     <Container variant={'xl'} aria-label="Work Details" class={referenceImages?.length ? "items-center !gap-6 md:!gap-10" : "items-center"}>
         <Heading tagName="h1" tagSize="h1" class="text-center">{title}</Heading>
-        {referenceImages?.length ? <ProjectGallery images={referenceImages} /> : <div class="w-full md:h-[600px] h-[300px]">
+        {referenceImages?.length ? <ProjectGallery images={referenceImages} /> : detailImage ? <div class="w-full border-2 border-base-900 p-2 sm:p-4">
+            <Image src={detailImage} alt={`${title} landing page screenshot`} loading="eager" widths={[480, 768, 1100, 1440]} sizes="(max-width: 768px) 90vw, 80vw" class="w-full h-auto" />
+        </div> : <div class="w-full md:h-[600px] h-[300px]">
             <ImageContainer src={featuredImage} alt={title} fit={featuredImageFit} />
         </div>}
         <div class="flex flex-col gap-7 md:grid md:grid-cols-4">

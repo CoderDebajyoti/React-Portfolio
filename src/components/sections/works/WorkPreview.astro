@@ -51,7 +51,7 @@ import ProjectGallery from "../../elements/ProjectGallery.astro";
     const closeButton = document.querySelector<HTMLButtonElement>("#work-close");
     const fullscreenButton = document.querySelector<HTMLButtonElement>("#work-fullscreen");
     let lastFocused: HTMLElement | null = null;
-    let cachedPreviewUrl = "";
+    const previewFrames = new Map<string, HTMLIFrameElement>();
 
     function closeDialog() {
         if (!dialog || !panel) return;
@@ -90,34 +90,35 @@ import ProjectGallery from "../../elements/ProjectGallery.astro";
         if (repoLink) repoLink.href = data.repoUrl || "#";
         const images = JSON.parse(data.referenceImages || "[]");
         document.dispatchEvent(new CustomEvent("project-gallery-update", { detail: images }));
+        // Keep previously visited iframes mounted so changing cards cannot reload them.
+        previewFrames.forEach((frame) => frame.hidden = true);
+        previewContent.querySelector(":scope > p")?.remove();
         previewContent.classList.toggle("hidden", images.length > 0);
         if (images.length) {
             if (address) address.textContent = "Project reference gallery";
-            previewContent.replaceChildren();
-            cachedPreviewUrl = "";
+            // Live previews remain mounted but hidden while the gallery is shown.
             if (liveLink) liveLink.classList.add("hidden");
         } else if (data.liveSite) {
             if (address) address.textContent = data.liveSite;
             previewContent.className = "flex flex-1 p-0";
-            let iframe = previewContent.querySelector<HTMLIFrameElement>("iframe");
-            if (!iframe || cachedPreviewUrl !== data.liveSite) {
-                previewContent.replaceChildren();
+            let iframe = previewFrames.get(data.liveSite);
+            if (!iframe) {
                 iframe = document.createElement("iframe");
                 iframe.src = data.liveSite;
                 iframe.title = `${data.title} live website preview`;
                 iframe.loading = "lazy";
                 iframe.className = "h-full min-h-[500px] w-full border-0 bg-white";
                 previewContent.append(iframe);
-                cachedPreviewUrl = data.liveSite;
+                previewFrames.set(data.liveSite, iframe);
             }
+            iframe.hidden = false;
             if (liveLink) {
                 liveLink.href = data.liveSite;
                 liveLink.classList.remove("hidden");
             }
         } else {
             if (address) address.textContent = "Live preview unavailable";
-            previewContent.replaceChildren();
-            cachedPreviewUrl = "";
+            // Live previews remain mounted but hidden while the gallery is shown.
             previewContent.className = "flex flex-1 items-center justify-center p-8 text-center";
             const message = document.createElement("p");
             message.className = "font-mono text-sm text-base-700";

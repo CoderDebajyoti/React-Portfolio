@@ -29,13 +29,13 @@ const services = [
 <Container variant={'md'}>
     <Heading tagName="h2" tagSize="h2" class="text-center">Services</Heading>
     <div class="flex flex-col gap-4">
-        <Container class="flex flex-col gap-4 p-6 border-3 border-base-900">
+        <div class="w-full m-auto flex flex-col gap-4 py-6 px-6 sm:px-8 border-3 border-base-900">
             {
                 services.map((service, index) => (
                     <Dropdown title=`${index + 1}. ${service.title}` text={service.text} />  
                 ))
             }       
-        </Container>
+        </div>
         <ContainerBottom />    
     </div>
 

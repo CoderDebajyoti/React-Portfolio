@@ -19,6 +19,7 @@ const works = defineCollection({
         services: z.string().max(65),
         year: z.string().max(4).optional(),
         featuredImage: image(),
+        featuredImageFit: z.enum(["cover", "contain"]).default("cover"),
         imageTwo: image(),
         imageThree: image(),
         imageFour: image(),

@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 import barCode from "../../assets/ui/barcode.svg";
 
-const {src, alt} = Astro.props;
+const {src, alt, fit = "cover"} = Astro.props;
 ---
 <div class="flex flex-col items-end gap-2 w-full h-full">
     <Image src={barCode} alt="Bar Code" loading="eager" width={137} height={44} class="h-auto w-24 sm:w-32"/>
@@ -12,7 +12,7 @@ const {src, alt} = Astro.props;
             src={src} 
             alt={alt} 
             loading="eager" 
-            class="w-full h-full object-cover grayscale-75" 
+            class:list={["w-full h-full grayscale-75", fit === "contain" ? "object-contain bg-base-100" : "object-cover"]}
             widths={[300, 450, 700, 1100, src.width]}
             sizes={`(max-width: 320px) 300px, (max-width: 480px) 450px,(max-width: 768px) 700px, (max-width: 1200px) 1100px, ${src.width}px`}
             />

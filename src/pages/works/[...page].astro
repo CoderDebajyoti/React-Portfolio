@@ -13,8 +13,9 @@ import ProjectGallery from "../../components/elements/ProjectGallery.astro";
 // routing
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import { sortWorks } from "../../lib/work-order";
 export const getStaticPaths = (async ({paginate}) => {
-    const works = await getCollection("works", ({data}) => !data.isDraft)
+    const works = sortWorks(await getCollection("works", ({data}) => !data.isDraft));
     return paginate(works, {pageSize: 6});
 }) satisfies GetStaticPaths;
 
@@ -33,6 +34,7 @@ const { page } = Astro.props;
                 <Work 
                     slug={work.data.slug}
                     featuredImage={work.data.featuredImage}
+                    featuredImageFit={work.data.featuredImageFit}
                     title={work.data.title}
                     client={work.data.client}
                     category={work.data.category}

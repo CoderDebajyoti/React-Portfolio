@@ -13,7 +13,7 @@ import Text from "../elements/Text.astro";
 import Heading from "../elements/Heading.astro";
 
 // props
-const { slug, featuredImage, title, client, category, description, services, liveSite, repoUrl, referenceImages } = Astro.props;
+const { slug, featuredImage, featuredImageFit = "cover", title, client, category, description, services, liveSite, repoUrl, referenceImages } = Astro.props;
 ---
 
 <div class="group w-full max-w-[350px] lg:m-auto">
@@ -40,7 +40,7 @@ const { slug, featuredImage, title, client, category, description, services, liv
                 <Image src={symbol} alt="" width={24} loading="lazy" class="h-auto w-5 shrink-0 sm:w-6"/>
             </div>
             <div style=`background-image: url(${vinylTexture.src})` class="absolute inset-0 bg-cover opacity-40 z-30"></div>
-            {referenceImages?.length ? <img src={referenceImages[0].src} alt="Smart dustbin reference project" class="relative z-20 h-full w-full object-cover" loading="lazy" /> : <Image src={featuredImage} alt={title} class="relative w-full h-full object-cover z-20" loading="lazy" width={400}/>}
+            {referenceImages?.length ? <img src={referenceImages[0].src} alt="Smart dustbin reference project" class="relative z-20 h-full w-full object-cover" loading="lazy" /> : <Image src={featuredImage} alt={title} class:list={["relative w-full h-full z-20", featuredImageFit === "contain" ? "object-contain bg-base-100" : "object-cover"]} loading="lazy" width={400}/>}
             <div style=`background-image: url(${vinylDisk.src})` class="absolute inset-0 translate-x-[10%] bg-cover z-0 transition-transform duration-500 ease-in-out group-hover:translate-x-[18%] animate-spin"></div>
         </div>
         <Heading tagName="h3" tagSize="h4" class="group-hover:underline">{title}</Heading>

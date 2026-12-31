@@ -10,8 +10,8 @@ imageTwo: "./images/coffee-brand/2.jpg"
 imageThree: "./images/coffee-brand/3.jpg"
 imageFour: "./images/coffee-brand/4.jpg"
 description: "A real-time messaging application."
-isFeatured: true
-isDraft: false
+isFeatured: false
+isDraft: true
 ---
 
 Real-Time Chat App is a real-time messaging application.

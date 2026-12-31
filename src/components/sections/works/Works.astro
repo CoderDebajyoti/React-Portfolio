@@ -5,7 +5,8 @@ import Work from "../../elements/Work.astro";
 
 // content collections
 import { getCollection } from "astro:content";
-const works = await getCollection("works");
+import { sortWorks } from "../../../lib/work-order";
+const works = sortWorks(await getCollection("works", ({data}) => !data.isDraft));
 ---
 
 <Container variant={'lg'}>
@@ -14,6 +15,7 @@ const works = await getCollection("works");
             <Work 
                 slug={work.data.slug}
                 featuredImage={work.data.featuredImage}
+                featuredImageFit={work.data.featuredImageFit}
                 title={work.data.title}
                 client={work.data.client}
                 category={work.data.category}

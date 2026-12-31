@@ -8,8 +8,8 @@ import WorkPreview from "../works/WorkPreview.astro";
 
 // content collections
 import { getCollection } from "astro:content";
-const works = await getCollection("works");
-const featuredWorks = works.filter(work => work.data.isFeatured === true);
+import { sortWorks } from "../../../lib/work-order";
+const featuredWorks = sortWorks(await getCollection("works", ({data}) => !data.isDraft && data.isFeatured));
 ---
 
 <Container variant={'lg'} class="items-center">
@@ -21,6 +21,7 @@ const featuredWorks = works.filter(work => work.data.isFeatured === true);
             <Work 
                 slug={work.data.slug}
                 featuredImage={work.data.featuredImage}
+                featuredImageFit={work.data.featuredImageFit}
                 title={work.data.title}
                 client={work.data.client}
                 category={work.data.category}
